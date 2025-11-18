@@ -1,11 +1,54 @@
-<script setup lang="ts"></script>
+
+<script setup lang="ts">
+import HelloWorld from './components/HelloWorld.vue';
+</script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
+  <div id="app">
+  <h1>Что такое хуки</h1>
+  <h2>Это функции жизненного цикла компонентов.
+    Они позволяют выполнять действия в определённые моменты (например, при загрузке компонента).
+    Каждый компонент в Vue проходит ряд этапов: создание, монтирование в DOM, обновление и размонтирование.
+     На каждом из этапов срабатывают соответствующие хуки.
+  </h2>
+  <p>Хуки позволяют:
+•	инициализировать данные;
+•	слушать события;
+•	загружать ресурсы;
+•	чистить ресурсы.
   </p>
+  <p>
+    Основные хуки
+ mounted: Выполняется, когда компонент загружен.
+ updated: Выполняется, когда данные обновлены.
+ unmounted: Выполняется при удалении компонента.
+  </p>
+   <!-- Использование компонента HelloWorld -->
+    <HelloWorld msg="Пример использования хуков жизненного цикла" />
+  </div>
 </template>
 
-<style scoped></style>
+
+
+<style scoped>
+#app {
+  font-family: Arial, sans-serif;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h1 {
+  color: #2c3e50;
+}
+
+h2 {
+  color: #34495e;
+  font-weight: normal;
+}
+
+p {
+  line-height: 1.6;
+  color: #7f8c8d;
+}
+</style>

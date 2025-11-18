@@ -22,9 +22,9 @@ export default defineComponent({
     }
   },
   mounted() {
-    this.text = this.greetingTexts[0];
-    this.timerId = setTimeout(this.changeText, 2000);
-  },
+  this.text = this.greetingTexts[0] ?? '';
+this.timerId = setTimeout(this.changeText, 2000);
+},
   unmounted() {
     clearTimeout(this.timerId);
   },
@@ -33,7 +33,8 @@ export default defineComponent({
       clearTimeout(this.timerId);
       this.currentTextIndex++;
       if (this.currentTextIndex == this.greetingTexts.length) this.currentTextIndex = 0;
-      this.text = this.greetingTexts[this.currentTextIndex];
+      const nextGreeting = this.greetingTexts[this.currentTextIndex] ?? '';
+      this.text = nextGreeting;
       this.timerId = setTimeout(this.changeText, 2000);
       }
     }
